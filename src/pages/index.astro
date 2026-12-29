@@ -10,14 +10,11 @@ import {
 	projects,
 	socials,
 	stacks,
-	techLevels,
 } from "../data/site";
 
-const levelStyle = {
-	used: "bg-foreground text-background",
-	learning: "border border-current",
-	exploring: "border border-dashed border-current opacity-80",
-} as const;
+const shadowCycle = ["red", "cyan", "pink", "amber"] as const;
+const shadowVar = (c: string) => `--shadow: var(--color-${c});`;
+const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : "rotate-[-1.5deg]"}`;
 ---
 
 <Layout
@@ -25,212 +22,242 @@ const levelStyle = {
 	description={`Portofolio ${profile.handle}: ${profile.status}. Web development, Linux, sistem, dan eksperimen perangkat keras.`}
 >
 	<a
-		href="#tentang"
-		class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-primary focus:px-4 focus:py-3 focus:text-on-primary"
-		>Lewati ke konten</a
+		href="#atas"
+		class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-cyan focus:px-5 focus:py-3 focus:font-extrabold focus:text-bg"
+	>Lewati ke konten</a
 	>
 
-	<header class="sticky top-0 z-40 border-b-2 border-foreground bg-background/95 backdrop-blur">
-		<div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8">
-			<a href="#atas" class="font-display text-base font-extrabold uppercase tracking-tight">
-				{profile.handle}<span class="text-accent">_</span>
+	<!-- ================= NAVBAR MELAYANG (sticker, bukan full width) -->
+	<header class="fixed top-4 left-0 right-0 z-50 px-[clamp(20px,5vw,64px)]">
+		<div
+			class="sticker mx-auto flex max-w-[1540px] items-center justify-between gap-4 bg-surface px-5 py-3"
+			style={shadowVar("cyan")}
+		>
+			<a href="#atas" class="font-display text-lg font-black tracking-tight text-cream">
+				Azmi A. F.<span class="text-red">.</span>
 			</a>
-			<nav aria-label="Navigasi utama">
-				<ul
-					class="flex items-center gap-3 overflow-x-auto text-[11px] font-medium uppercase tracking-wider md:gap-7 md:text-sm"
-				>
-					{
-						nav.map(([href, label]) => (
-							<li>
-								<a
-									href={href}
-									class="whitespace-nowrap border-b-2 border-transparent pb-0.5 transition-colors hover:border-accent hover:text-accent"
-								>
-									{label}
-								</a>
-							</li>
-						))
-					}
-				</ul>
+			<nav aria-label="Navigasi utama" class="hidden items-center gap-1 md:flex">
+				{
+					nav.map(([href, label]) => (
+						<a
+							href={href}
+							class="rounded-lg px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-widest text-cream/70 transition-colors hover:bg-chip hover:text-cream"
+						>
+							{label}
+						</a>
+					))
+				}
 			</nav>
-			<div class="flex shrink-0 items-center gap-2">
-				<a
-					href="https://github.com/fuadxtps23/"
-					rel="noopener noreferrer"
-					class="hidden bg-primary px-4 py-2 text-xs font-semibold uppercase tracking-wider text-on-primary transition-colors hover:bg-accent sm:block"
-					>GitHub</a
-				>
-				<button
-					type="button"
-					id="theme-toggle"
-					aria-label="Ganti mode terang atau gelap"
-					title="Ganti mode terang atau gelap"
-					class="flex h-10 w-10 cursor-pointer items-center justify-center border-2 border-foreground transition-colors hover:bg-foreground hover:text-background"
-				>
-					<svg
-						class="h-4 w-4 dark:hidden"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						aria-hidden="true"
-					>
-						<circle cx="12" cy="12" r="4"></circle>
-						<path
-							d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"
-						></path>
-					</svg>
-					<svg
-						class="hidden h-4 w-4 dark:block"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-					>
-						<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
-					</svg>
-				</button>
-			</div>
+			<a
+				href="https://github.com/fuadxtps23/"
+				rel="noopener noreferrer"
+				class="sticker bg-cyan px-4 py-2 font-sans text-sm font-extrabold text-bg"
+				style={shadowVar("pink")}
+			>GitHub</a
+			>
 		</div>
 	</header>
 
-	<script is:inline>
-		document.getElementById("theme-toggle").addEventListener("click", () => {
-			const dark = document.documentElement.classList.toggle("dark");
-			localStorage.setItem("theme", dark ? "dark" : "light");
-		});
-	</script>
-
 	<main id="atas">
-		<!-- HERO -->
-		<section class="border-b-2 border-foreground">
-			<div class="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
-				<p class="mb-6 font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground">
-					Portofolio / {profile.status}
-				</p>
-				<h1
-					class="relative font-display text-[clamp(2.4rem,9.5vw,6.5rem)] font-extrabold uppercase leading-[0.92] tracking-tighter"
-				>
-					<span class="sr-only">{profile.name}</span>
-					<span class="invisible block" aria-hidden="true">{profile.name}</span>
-					<span id="typed" class="absolute left-0 top-0 w-full" aria-hidden="true"
-						><span id="typed-text"></span><span
-							id="caret"
-							class="ml-0.5 inline-block h-[1em] w-[0.55ch] translate-y-[0.12em] bg-accent"
-						></span
-					></span>
-				</h1>
-				<div class="mt-10 grid gap-6 border-t-2 border-foreground pt-6 md:grid-cols-3 md:gap-10">
-					<p class="font-display text-lg font-semibold uppercase leading-snug md:col-span-2">
-						{profile.headline}
+		<!-- ================= HERO dua kolom, latar 3 lapis -->
+		<section class="relative overflow-hidden px-[clamp(20px,5vw,64px)] pt-36 pb-[clamp(64px,10vw,128px)]">
+			<div class="hero-bg" aria-hidden="true">
+				<div class="hero-diagonal"></div>
+				<div class="hero-sunburst"></div>
+				<div class="hero-dots"></div>
+			</div>
+
+			<div class="relative mx-auto grid max-w-[1540px] items-center gap-12 lg:grid-cols-2">
+				<!-- Kiri: badge + nama raksasa + 2-3 kalimat + tombol -->
+				<div>
+					<span class="badge">{profile.status}</span>
+
+					<h1 class="mt-8 font-display font-black leading-[0.92] text-[clamp(3.5rem,10vw,8rem)]">
+						<span class="h1-a block">AZMI</span>
+						<span class="h1-b block">A. F.</span>
+					</h1>
+
+					<p class="mt-8 max-w-xl font-sans text-[18px] font-semibold text-cream/85 md:text-[20px]">
+						{profile.tagline}
 					</p>
-					<p class="text-sm leading-relaxed text-muted-foreground">{profile.tagline}</p>
-				</div>
-				<ul
-					class="mt-6 flex flex-wrap gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground"
-				>
-					{profile.focus.map((f) => <li class="border border-border px-2 py-1">{f}</li>)}
-				</ul>
-				<div class="mt-8 flex flex-wrap gap-3">
-					<a
-						href="#proyek"
-						class="bg-primary px-6 py-3 text-sm font-semibold uppercase tracking-wider text-on-primary transition-colors hover:bg-accent"
+
+					<div class="mt-10 flex flex-wrap gap-4">
+						<a
+							href="#proyek"
+							class="sticker bg-cyan px-7 py-3.5 font-sans text-base font-extrabold text-bg"
+							style={shadowVar("cyan")}
 						>Lihat Proyek</a
-					>
-					<a
-						href="https://github.com/fuadxtps23/"
-						rel="noopener noreferrer"
-						class="border-2 border-foreground px-6 py-3 text-sm font-semibold uppercase tracking-wider transition-colors hover:bg-foreground hover:text-background"
-						>GitHub</a
-					>
-					<a
-						href="#kontak"
-						class="border-2 border-foreground px-6 py-3 text-sm font-semibold uppercase tracking-wider transition-colors hover:bg-foreground hover:text-background"
-						>Find Me Online</a
-					>
+						>
+						<a
+							href="#kontak"
+							class="sticker bg-pink px-7 py-3.5 font-sans text-base font-extrabold text-bg"
+							style={shadowVar("pink")}
+						>Kontak</a
+						>
+					</div>
+				</div>
+
+				<!-- Kanan: 2-3 jendela proyek bertumpuk dan miring -->
+				<div class="relative flex flex-col gap-8">
+					{
+						projects.slice(0, 3).map((p, i) => (
+							<div
+								class={`sticker float-window bg-window ${i === 1 ? "rotate-[2deg] self-end w-[88%]" : i === 2 ? "rotate-[-2deg] self-start w-[82%]" : "rotate-[-1deg]"}`}
+								style={`${shadowVar(shadowCycle[i % 4])} animation-delay: ${i * 1.2}s`}
+							>
+								<div class="window-title">
+									<span class="window-dot red" />
+									<span class="window-dot amber" />
+									<span class="window-dot green" />
+									<span class="ml-2 text-[11px] uppercase tracking-widest text-cream/60">
+										{p.name}
+									</span>
+								</div>
+								<div class="p-5">
+									<p class="font-sans text-[15px] leading-relaxed text-cream/75">
+										{p.summary}
+									</p>
+									<p class="mt-3 font-mono text-[10px] uppercase tracking-widest text-cream/40">
+										status: {projectStatusLabel[p.status]}
+									</p>
+								</div>
+							</div>
+						))
+					}
 				</div>
 			</div>
 		</section>
 
-		<!-- TENTANG -->
-		<section id="tentang" class="scroll-mt-16 border-b-2 border-foreground">
-			<div class="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
-				<h2 class="mb-10 font-display text-xs font-bold uppercase tracking-[0.3em] text-muted-foreground">
-					01 — Tentang
+		<!-- ================= PROYEK: kartu jendela, grid 2 kolom -->
+		<section id="proyek" class="scroll-mt-32 px-[clamp(20px,5vw,64px)] py-[clamp(64px,10vw,128px)]">
+			<div class="mx-auto max-w-[1540px]">
+				<h2 class="font-display font-black text-[clamp(2rem,5vw,3.5rem)]">
+					<span class="h1-a">PROYEK</span><span class="h1-b">.</span>
 				</h2>
-				<div class="grid gap-8 md:grid-cols-[1fr_18rem] md:gap-14">
-					<div class="space-y-5 text-base leading-relaxed">
+
+				<div class="mt-12 grid gap-10 lg:grid-cols-2">
+					{
+						projects.map((p, i) => (
+							<article
+								class={`sticker bg-window ${i % 2 ? "rotate-[0.75deg]" : "rotate-[-0.75deg]"}`}
+								style={shadowVar(shadowCycle[i % 4])}
+							>
+								<div class="window-title">
+									<span class="window-dot red" />
+									<span class="window-dot amber" />
+									<span class="window-dot green" />
+									<span class="ml-2 text-[11px] uppercase tracking-widest text-cream/60">
+										{p.no} / {p.name}
+									</span>
+								</div>
+								<div class="p-6 md:p-8">
+									<h3 class="font-display text-xl font-extrabold text-cream md:text-2xl">
+										{p.name}
+									</h3>
+									<p class="mt-3 font-sans text-[16px] leading-relaxed text-cream/75">
+										{p.summary}
+									</p>
+									<ul class="mt-5 space-y-2 font-sans text-[14px] text-cream/70">
+										{p.points.map((point) => (
+											<li class="flex items-start gap-2.5">
+												<span class="mt-2.5 h-2 w-2 shrink-0 rotate-45 bg-cyan" aria-hidden="true" />
+												<span>{point}</span>
+											</li>
+										))}
+									</ul>
+									<div class="mt-6 flex flex-wrap gap-2">
+										{p.tech.map((t) => (
+											<span class="rounded-md border-2 border-cream/25 bg-chip px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-cream/60">
+												{t}
+											</span>
+										))}
+									</div>
+									<p class="mt-5 font-mono text-[10px] uppercase tracking-widest text-amber">
+										{projectStatusLabel[p.status]}
+									</p>
+								</div>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= TENTANG: satu jendela lebar gaya terminal -->
+		<section id="tentang" class="scroll-mt-32 px-[clamp(20px,5vw,64px)] py-[clamp(64px,10vw,128px)]">
+			<div class="mx-auto max-w-[1540px]">
+				<h2 class="font-display font-black text-[clamp(2rem,5vw,3.5rem)]">
+					<span class="h1-a">TENTANG</span><span class="h1-b">.</span>
+				</h2>
+
+				<div
+					class="sticker mt-12 max-w-3xl rotate-[-0.5deg] bg-window"
+					style={shadowVar("pink")}
+				>
+					<div class="window-title">
+						<span class="window-dot red" />
+						<span class="window-dot amber" />
+						<span class="window-dot green" />
+						<span class="ml-2 text-[11px] uppercase tracking-widest text-cream/60">
+							~/tentang-saya
+						</span>
+					</div>
+					<div class="space-y-5 p-6 font-sans text-[17px] leading-relaxed text-cream/80 md:p-8 md:text-[19px]">
 						{
-							about.map((par, i) => (
-								<p class={i === 0 ? "text-lg font-medium leading-relaxed" : "text-muted-foreground"}>
-									{par}
-								</p>
+							about.map((par) => (
+								<p>{par}</p>
 							))
 						}
 					</div>
-					<aside class="border-2 border-foreground">
-						<div
-							class="border-b-2 border-foreground bg-foreground px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-background"
-						>
-							Cara kerja
-						</div>
-						<ul class="divide-y-2 divide-foreground text-sm">
-							{
-								[
-									"Hands-on: belajar dengan membangun",
-									"Terminal Linux sebagai lingkungan kerja",
-									"Cari akar penyebab, bukan sekadar ikuti langkah",
-									"Git untuk menjaga riwayat perubahan",
-									"Dokumentasi langkah dan hasil uji",
-								].map((item) => <li class="px-4 py-3">{item}</li>)
-							}
-						</ul>
-					</aside>
+				</div>
+
+				<div class="mt-16">
+					<h3 class="font-display text-2xl font-extrabold text-cream">
+						<span class="h1-a">CATATAN</span><span class="h1-b">.</span>
+					</h3>
+					<div class="mt-8 grid gap-6 md:grid-cols-3">
+						{
+							notes.map((n, i) => (
+								<div
+									class={`sticker bg-window p-5 ${i % 2 ? "rotate-[1deg]" : "rotate-[-1deg]"}`}
+									style={shadowVar(shadowCycle[(i + 1) % 4])}
+								>
+									<span class="font-mono text-[10px] uppercase tracking-widest text-cyan">
+										{n.project}
+									</span>
+									<h4 class="mt-2 font-display text-sm font-extrabold text-cream">{n.title}</h4>
+									<p class="mt-2 font-sans text-[13px] leading-relaxed text-cream/65">{n.body}</p>
+								</div>
+							))
+						}
+					</div>
 				</div>
 			</div>
 		</section>
 
-		<!-- FOKUS -->
-		<section id="fokus" class="scroll-mt-16 border-b-2 border-foreground">
-			<div class="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
-				<h2 class="mb-3 font-display text-xs font-bold uppercase tracking-[0.3em] text-muted-foreground">
-					02 — Fokus & Teknologi
+		<!-- ================= SKILL: deretan chip stiker -->
+		<section id="fokus" class="scroll-mt-32 px-[clamp(20px,5vw,64px)] py-[clamp(64px,10vw,128px)]">
+			<div class="mx-auto max-w-[1540px]">
+				<h2 class="font-display font-black text-[clamp(2rem,5vw,3.5rem)]">
+					<span class="h1-a">SKILL</span><span class="h1-b">.</span>
 				</h2>
-				<p class="mb-8 max-w-xl text-sm text-muted-foreground">
-					Label menunjukkan sejauh mana tiap teknologi benar-benar dipakai, bukan klaim tingkat keahlian.
-				</p>
-				<ul class="mb-10 flex flex-wrap gap-3 font-mono text-[10px] uppercase tracking-[0.18em]">
+
+				<div class="mt-12 space-y-12">
 					{
-						Object.entries(techLevels).map(([key, label]) => (
-							<li class={`px-2 py-1 ${levelStyle[key as keyof typeof levelStyle]}`}>{label}</li>
-						))
-					}
-				</ul>
-				<div class="grid gap-px border-2 border-foreground bg-foreground sm:grid-cols-2 lg:grid-cols-4">
-					{
-						stacks.map((s) => (
-							<div class="bg-card p-6">
-								<h3 class="mb-4 font-display text-sm font-extrabold uppercase tracking-wider">{s.group}</h3>
-								<ul class="space-y-2">
-									{s.items.map((item) => (
-										<li class="flex flex-wrap items-center gap-2 text-sm">
-											<span
-												class={`h-1.5 w-1.5 shrink-0 ${
-													item.level === "used"
-														? "bg-accent"
-														: item.level === "learning"
-															? "bg-muted-foreground"
-															: "border border-muted-foreground"
-												}`}
-												aria-hidden="true"
-											/>
-											<span class="text-foreground">{item.name}</span>
-											<span class="font-mono text-[9px] uppercase tracking-widest text-muted-foreground">
-												{techLevels[item.level]}
+						stacks.map((s, si) => (
+							<div>
+								<h3 class="font-mono text-xs font-bold uppercase tracking-[0.25em] text-cream/50">
+									{s.group}
+								</h3>
+								<ul class="mt-5 flex flex-wrap gap-4">
+									{s.items.map((item, ii) => (
+										<li
+											class={`${chipClass(si + ii)} px-4 py-2 font-sans text-sm font-extrabold text-cream`}
+											style={shadowVar(shadowCycle[(si + ii) % 4])}
+										>
+											{item.name}
+											<span class="ml-2 font-mono text-[9px] font-bold uppercase tracking-widest text-cream/45">
+												{item.level}
 											</span>
 										</li>
 									))}
@@ -242,162 +269,55 @@ const levelStyle = {
 			</div>
 		</section>
 
-		<!-- PROYEK -->
-		<section id="proyek" class="scroll-mt-16 border-b-2 border-foreground">
-			<div class="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
-				<h2 class="mb-10 font-display text-xs font-bold uppercase tracking-[0.3em] text-muted-foreground">
-					03 — Proyek
+		<!-- ================= KONTAK: balon teks + ikon sosial -->
+		<section id="kontak" class="scroll-mt-32 px-[clamp(20px,5vw,64px)] pb-[clamp(64px,10vw,128px)]">
+			<div class="mx-auto max-w-[1540px]">
+				<h2 class="font-display font-black text-[clamp(2rem,5vw,3.5rem)]">
+					<span class="h1-a">KONTAK</span><span class="h1-b">.</span>
 				</h2>
-				<div class="space-y-8">
-					{
-						projects.map((p) => (
-							<article class="border-2 border-foreground bg-card">
-								<div class="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-foreground px-5 py-4 md:px-7">
-									<div class="flex items-baseline gap-4">
-										<span class="font-mono text-xs text-muted-foreground">{p.no}</span>
-										<h3 class="font-display text-xl font-extrabold uppercase leading-tight md:text-2xl">
-											{p.name}
-										</h3>
-									</div>
-									<span
-										class={`px-2 py-1 font-mono text-[10px] uppercase tracking-[0.18em] ${
-											p.status === "active"
-												? "bg-accent text-on-accent"
-												: p.status === "log"
-													? "border border-dashed border-muted-foreground text-muted-foreground"
-													: "border border-foreground"
-										}`}
-									>
-										{projectStatusLabel[p.status]}
-									</span>
-								</div>
-								<div class="grid gap-6 px-5 py-6 md:grid-cols-2 md:gap-10 md:px-7">
-									<p class="text-sm leading-relaxed text-muted-foreground md:text-base">{p.summary}</p>
-									<ul class="space-y-2 text-sm">
-										{p.points.map((point) => (
-											<li class="flex items-start gap-2">
-												<span class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-accent" aria-hidden="true" />
-												<span>{point}</span>
-											</li>
-										))}
-									</ul>
-								</div>
-								<ul class="flex flex-wrap gap-2 border-t-2 border-foreground px-5 py-4 md:px-7">
-									{p.tech.map((t) => (
-										<li class="border border-border bg-background px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-											{t}
-										</li>
-									))}
-								</ul>
-							</article>
-						))
-					}
+
+				<!-- Balon teks, satu-satunya di halaman -->
+				<div class="speech sticker mt-14 inline-block max-w-xl px-8 py-6" style={shadowVar("amber")}>
+					<p class="text-lg font-extrabold leading-snug md:text-xl">
+						Butuh orang yang mau membongkar masalah sampai ke akar? Ngobrol dulu, yuk.
+					</p>
 				</div>
-			</div>
-		</section>
 
-		<!-- CATATAN -->
-		<section id="catatan" class="scroll-mt-16 border-b-2 border-foreground">
-			<div class="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
-				<h2 class="mb-3 font-display text-xs font-bold uppercase tracking-[0.3em] text-muted-foreground">
-					04 — Catatan Engineering
-				</h2>
-				<p class="mb-10 max-w-xl text-sm text-muted-foreground">
-					Masalah, proses investigasi, dan hal yang masih terbuka — ditulis apa adanya.
-				</p>
-				<ul class="border-t-2 border-foreground">
+				<p class="mt-10 max-w-xl font-sans text-[16px] text-cream/70">{contact.note}</p>
+
+				<ul class="mt-8 flex flex-wrap items-center gap-5">
 					{
-						notes.map((n) => (
-							<li class="grid gap-2 border-b-2 border-foreground py-6 md:grid-cols-[12rem_1fr_1fr] md:gap-8">
-								<span class="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">{n.project}</span>
-								<h3 class="font-display text-lg font-bold leading-snug">{n.title}</h3>
-								<p class="text-sm leading-relaxed text-muted-foreground">{n.body}</p>
-							</li>
-						))
-					}
-				</ul>
-			</div>
-		</section>
-
-		<!-- FIND ME ONLINE -->
-		<section id="kontak" class="scroll-mt-16 bg-primary text-on-primary">
-			<div class="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
-				<h2 class="mb-8 font-display text-xs font-bold uppercase tracking-[0.3em] text-on-primary/60">
-					05 — Find Me Online
-				</h2>
-				<p
-					class="max-w-2xl font-display text-[clamp(1.6rem,5vw,3.4rem)] font-extrabold uppercase leading-[0.95] tracking-tight"
-				>
-					Social & <span class="text-accent-soft">Community</span>
-				</p>
-
-				<ul class="mt-12 grid gap-px bg-on-primary/20 sm:grid-cols-2 lg:grid-cols-3">
-					{
-						socials.map((s) => (
-							<li class="bg-primary">
+						socials.map((s, i) => (
+							<li>
 								<a
 									href={s.url}
 									rel="noopener noreferrer"
-									class="group flex h-full items-center gap-4 p-5 transition-colors hover:bg-on-primary/10"
+									aria-label={`${s.name} — ${s.label}`}
+									title={`${s.name} · ${s.label}`}
+									class="sticker flex h-14 w-14 items-center justify-center bg-chip"
+									style={shadowVar(shadowCycle[i % 4])}
 								>
 									<img
-										src={`https://cdn.simpleicons.org/${s.icon}/ffffff`}
+										src={`https://cdn.simpleicons.org/${s.icon}/FFECEC`}
 										alt=""
 										aria-hidden="true"
-										width="24"
-										height="24"
+										width="26"
+										height="26"
 										loading="lazy"
-										class="h-6 w-6 opacity-80 transition-opacity group-hover:opacity-100"
 									/>
-									<span class="min-w-0">
-										<span class="block font-display text-base font-bold uppercase tracking-wide">{s.name}</span>
-										<span class="block truncate font-mono text-[11px] text-on-primary/60">
-											{s.label} · {s.note}
-										</span>
-									</span>
 								</a>
 							</li>
 						))
 					}
-					<li class="bg-primary p-5">
-						<span class="font-mono text-[11px] uppercase tracking-[0.2em] text-on-primary/50">Email</span>
-						<p class="mt-2 text-sm leading-relaxed text-on-primary/70">{contact.note}</p>
-					</li>
 				</ul>
 			</div>
 		</section>
 	</main>
 
-	<footer class="bg-primary text-on-primary">
-		<div
-			class="mx-auto flex max-w-6xl flex-col gap-2 border-t border-on-primary/20 px-5 py-6 font-mono text-[11px] uppercase tracking-widest text-on-primary/50 sm:flex-row sm:items-center sm:justify-between md:px-8"
-		>
+	<footer class="border-t-2 border-cream/20 px-[clamp(20px,5vw,64px)] py-8">
+		<div class="mx-auto flex max-w-[1540px] flex-col gap-2 font-mono text-[11px] uppercase tracking-widest text-cream/45 sm:flex-row sm:items-center sm:justify-between">
 			<p>© {new Date().getFullYear()} {profile.name}</p>
-			<p>Astro + Tailwind · &lt; 1 KB JS</p>
+			<p>Sticker comic · dark only · tanpa framework JS</p>
 		</div>
 	</footer>
-
-	<script is:inline>
-		(() => {
-			const out = document.getElementById("typed-text");
-			const caret = document.getElementById("caret");
-			const text = "Azmi Althifa Fuadya";
-			const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-			if (reduce) {
-				out.textContent = text;
-				caret.hidden = true;
-				return;
-			}
-			let i = 0;
-			const tick = () => {
-				out.textContent = text.slice(0, ++i);
-				if (i < text.length) {
-					setTimeout(tick, 55 + Math.random() * 60);
-				} else {
-					setTimeout(() => (caret.style.opacity = "0"), 1200);
-				}
-			};
-			setTimeout(tick, 250);
-		})();
-	</script>
 </Layout>
