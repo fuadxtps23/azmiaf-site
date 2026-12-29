@@ -33,7 +33,7 @@ const levelStyle = {
 	<header class="sticky top-0 z-40 border-b-2 border-foreground bg-background/95 backdrop-blur">
 		<div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8">
 			<a href="#atas" class="font-display text-base font-extrabold uppercase tracking-tight">
-				Azmi Fuad<span class="text-accent">_</span>
+				{profile.handle}<span class="text-accent">_</span>
 			</a>
 			<nav aria-label="Navigasi utama">
 				<ul
@@ -53,14 +53,57 @@ const levelStyle = {
 					}
 				</ul>
 			</nav>
-			<a
-				href="https://github.com/fuadxtps23/"
-				rel="noopener noreferrer"
-				class="hidden shrink-0 bg-primary px-4 py-2 text-xs font-semibold uppercase tracking-wider text-on-primary transition-colors hover:bg-accent sm:block"
-				>GitHub</a
-			>
+			<div class="flex shrink-0 items-center gap-2">
+				<a
+					href="https://github.com/fuadxtps23/"
+					rel="noopener noreferrer"
+					class="hidden bg-primary px-4 py-2 text-xs font-semibold uppercase tracking-wider text-on-primary transition-colors hover:bg-accent sm:block"
+					>GitHub</a
+				>
+				<button
+					type="button"
+					id="theme-toggle"
+					aria-label="Ganti mode terang atau gelap"
+					title="Ganti mode terang atau gelap"
+					class="flex h-10 w-10 cursor-pointer items-center justify-center border-2 border-foreground transition-colors hover:bg-foreground hover:text-background"
+				>
+					<svg
+						class="h-4 w-4 dark:hidden"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						aria-hidden="true"
+					>
+						<circle cx="12" cy="12" r="4"></circle>
+						<path
+							d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"
+						></path>
+					</svg>
+					<svg
+						class="hidden h-4 w-4 dark:block"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+					</svg>
+				</button>
+			</div>
 		</div>
 	</header>
+
+	<script is:inline>
+		document.getElementById("theme-toggle").addEventListener("click", () => {
+			const dark = document.documentElement.classList.toggle("dark");
+			localStorage.setItem("theme", dark ? "dark" : "light");
+		});
+	</script>
 
 	<main id="atas">
 		<!-- HERO -->
@@ -70,10 +113,16 @@ const levelStyle = {
 					Portofolio / {profile.status}
 				</p>
 				<h1
-					class="font-display text-[clamp(2.8rem,11vw,7.5rem)] font-extrabold uppercase leading-[0.85] tracking-tighter"
+					class="relative font-display text-[clamp(2.4rem,9.5vw,6.5rem)] font-extrabold uppercase leading-[0.92] tracking-tighter"
 				>
-					{profile.displayName[0]}<br />
-					<span class="text-accent">{profile.displayName[1]}</span>
+					<span class="sr-only">{profile.name}</span>
+					<span class="invisible block" aria-hidden="true">{profile.name}</span>
+					<span id="typed" class="absolute left-0 top-0 w-full" aria-hidden="true"
+						><span id="typed-text"></span><span
+							id="caret"
+							class="ml-0.5 inline-block h-[1em] w-[0.55ch] translate-y-[0.12em] bg-accent"
+						></span
+					></span>
 				</h1>
 				<div class="mt-10 grid gap-6 border-t-2 border-foreground pt-6 md:grid-cols-3 md:gap-10">
 					<p class="font-display text-lg font-semibold uppercase leading-snug md:col-span-2">
@@ -279,7 +328,7 @@ const levelStyle = {
 				<p
 					class="max-w-2xl font-display text-[clamp(1.6rem,5vw,3.4rem)] font-extrabold uppercase leading-[0.95] tracking-tight"
 				>
-					Social & <span class="text-accent">Community</span>
+					Social & <span class="text-accent-soft">Community</span>
 				</p>
 
 				<ul class="mt-12 grid gap-px bg-on-primary/20 sm:grid-cols-2 lg:grid-cols-3">
@@ -324,7 +373,31 @@ const levelStyle = {
 			class="mx-auto flex max-w-6xl flex-col gap-2 border-t border-on-primary/20 px-5 py-6 font-mono text-[11px] uppercase tracking-widest text-on-primary/50 sm:flex-row sm:items-center sm:justify-between md:px-8"
 		>
 			<p>© {new Date().getFullYear()} {profile.name}</p>
-			<p>Astro + Tailwind · tanpa JavaScript runtime</p>
+			<p>Astro + Tailwind · &lt; 1 KB JS</p>
 		</div>
 	</footer>
+
+	<script is:inline>
+		(() => {
+			const out = document.getElementById("typed-text");
+			const caret = document.getElementById("caret");
+			const text = "Azmi Althifa Fuadya";
+			const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+			if (reduce) {
+				out.textContent = text;
+				caret.hidden = true;
+				return;
+			}
+			let i = 0;
+			const tick = () => {
+				out.textContent = text.slice(0, ++i);
+				if (i < text.length) {
+					setTimeout(tick, 55 + Math.random() * 60);
+				} else {
+					setTimeout(() => (caret.style.opacity = "0"), 1200);
+				}
+			};
+			setTimeout(tick, 250);
+		})();
+	</script>
 </Layout>

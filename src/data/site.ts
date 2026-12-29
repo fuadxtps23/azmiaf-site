@@ -2,8 +2,8 @@
 
 export const profile = {
 	name: "Azmi Althifa Fuadya",
-	displayName: ["Azmi", "Fuad"],
-	handle: "Fuad",
+	handle: "Azmi A. F.",
+	shortName: "Fuad",
 	headline: "SMK Software Development Student | Linux & Web Development Enthusiast",
 	tagline:
 		"Pelajar pengembangan perangkat lunak yang senang membongkar cara kerja sistem: dari aplikasi web, Linux, sampai perangkat keras.",
