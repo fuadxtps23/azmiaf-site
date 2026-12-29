@@ -1,43 +1,43 @@
-# Astro Starter Kit: Minimal
+# Portofolio Azmi Fuad
+
+Website portofolio statis untuk Azmi Althifa Fuadya ("Fuad") — pelajar SMK RPL/PPLG.
+Astro + Tailwind CSS v4. Tanpa JavaScript runtime di browser.
+
+## Menjalankan
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # hasil ke ./dist
+npm run preview    # cek hasil build
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Struktur
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├─ data/site.ts         # SEMUA konten: profil, teknologi, proyek, catatan, tautan sosial
+├─ layouts/Layout.astro # meta, font, shell halaman
+├─ pages/index.astro    # halaman tunggal, hanya merender data
+└─ styles/global.css    # token warna/font (@theme) + fokus & reduced-motion
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Mengubah konten
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Semua teks ada di `src/data/site.ts`:
 
-Any static assets, like images, can be placed in the `public/` directory.
+- `profile` — `name` (nama lengkap), `displayName` (dipakai di hero), `headline`, `tagline`, `focus`.
+- `about` — paragraf bagian Tentang.
+- `stacks` — grup teknologi. Tiap item punya `level`: `used` (dipakai di proyek),
+  `learning` (sedang dipelajari), `exploring` (eksplorasi). Label di UI mengikuti ini.
+- `projects` — kartu proyek. `status`: `active` | `learning` | `personal` | `log`.
+  Proyek kelistrikan tetap `log` sampai ada hasil yang benar-benar teruji.
+- `notes` — catatan engineering.
+- `socials` — tautan publik. URL harus persis seperti yang diberikan pemilik.
+- `contact` — isi email publik di sini begitu tersedia.
 
-## 🧞 Commands
+## Aturan isi
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Jangan mengarang pengalaman kerja, sertifikasi, statistik, atau URL.
+- Bedakan proyek aktif, lab pembelajaran, eksperimen pribadi, dan catatan analisis.
+- Ganti placeholder (email, foto) begitu datanya ada.
