@@ -34,7 +34,7 @@ const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : 
 			style={shadowVar("cyan")}
 		>
 			<a href="#atas" class="font-display text-lg font-black tracking-tight text-cream">
-				Azmi A. F.<span class="text-red">.</span>
+				Azmi A. F<span class="text-red">.</span>
 			</a>
 			<nav aria-label="Navigasi utama" class="hidden items-center gap-1 md:flex">
 				{
@@ -63,7 +63,6 @@ const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : 
 		<section class="relative overflow-hidden px-[clamp(20px,5vw,64px)] pt-36 pb-[clamp(64px,10vw,128px)]">
 			<div class="hero-bg" aria-hidden="true">
 				<div class="hero-diagonal"></div>
-				<div class="hero-sunburst"></div>
 				<div class="hero-dots"></div>
 			</div>
 
@@ -145,7 +144,7 @@ const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : 
 						<span class="window-dot amber" />
 						<span class="window-dot green" />
 						<span class="ml-2 text-[11px] uppercase tracking-widest text-cream/60">
-							~/tentang-saya
+							~/about-me
 						</span>
 					</div>
 					<div class="space-y-5 p-6 font-sans text-[17px] leading-relaxed text-cream/80 md:p-8 md:text-[19px]">
@@ -242,6 +241,22 @@ const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : 
 			</div>
 		</section>
 
+		<!-- ================= MARQUEE fokus, di atas Skill -->
+		<div class="marquee">
+			<div class="marquee-track">
+				{[0, 1].map((copy) => (
+					<div class="marquee-group" aria-hidden={copy ? "true" : undefined}>
+						{[...profile.focus, ...profile.focus].map((f) => (
+							<>
+								<span>{f}</span>
+								<span class="marquee-sep">◆</span>
+							</>
+						))}
+					</div>
+				))}
+			</div>
+		</div>
+
 		<!-- ================= SKILL: deretan chip stiker -->
 		<section id="fokus" class="scroll-mt-32 px-[clamp(20px,5vw,64px)] py-[clamp(64px,10vw,128px)]">
 			<div class="mx-auto max-w-[1540px]">
@@ -292,6 +307,12 @@ const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : 
 
 				<p class="mt-10 max-w-xl font-sans text-[16px] text-cream/70">{contact.note}</p>
 
+				<a
+					href={`mailto:${contact.email}`}
+					class="sticker mt-6 inline-block bg-chip px-5 py-3 font-mono text-sm font-bold text-cream"
+					style={shadowVar("cyan")}
+				>{contact.email}</a>
+
 				<ul class="mt-8 flex flex-wrap items-center gap-5">
 					{
 						socials.map((s, i) => (
@@ -324,7 +345,15 @@ const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : 
 	<footer class="border-t-2 border-cream/20 px-[clamp(20px,5vw,64px)] py-8">
 		<div class="mx-auto flex max-w-[1540px] flex-col gap-2 font-mono text-[11px] uppercase tracking-widest text-cream/45 sm:flex-row sm:items-center sm:justify-between">
 			<p>© {new Date().getFullYear()} {profile.name}</p>
-			<p>Sticker comic · dark only · tanpa framework JS</p>
+			<p>
+				Inspirasi desain:{" "}
+				<a
+					href="https://furros.xyz/"
+					rel="noopener noreferrer"
+					class="underline decoration-cream/30 underline-offset-4 hover:text-cream"
+				>FurrOS</a>
+				{" "}· tanpa framework JS
+			</p>
 		</div>
 	</footer>
 </Layout>

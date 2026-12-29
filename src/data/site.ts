@@ -6,9 +6,9 @@ export const profile = {
 	shortName: "Fuad",
 	headline: "SMK Software Development Student | Linux & Web Development Enthusiast",
 	tagline:
-		"Pelajar pengembangan perangkat lunak yang senang membongkar cara kerja sistem: dari aplikasi web, Linux, sampai perangkat keras.",
+		"Pelajar muda di jurusan Rekayasa Perangkat Lunak yang senang mempelajari cara kerja suatu sistem dari aplikasi web, Linux, sampai perangkat keras.",
 	status: "Pelajar SMK — RPL/PPLG",
-	focus: ["Pemrograman web", "Linux", "Administrasi sistem", "Cloud native dasar", "Elektronik", "Audio"],
+	focus: ["Pemrograman web", "Linux", "Administrasi sistem", "Cloud native dasar", "Elektronik", "Audio", "IoT"],
 } as const;
 
 export const about = [
@@ -201,11 +201,18 @@ export const socials: { name: string; label: string; url: string; icon: string; 
 		icon: "discord",
 		note: "Server komunitas",
 	},
+	{
+		name: "Email",
+		label: "fusibleheckyeah@proton.me",
+		url: "mailto:fusibleheckyeah@proton.me",
+		icon: "protonmail",
+		note: "Email",
+	},
 ];
 
 export const contact = {
-	note: "Email publik belum ditambahkan. Sementara ini, kontak paling cepat lewat GitHub atau server Discord.",
-	placeholder: "email@contoh.id",
+	email: "fusibleheckyeah@proton.me",
+	note: "Bisa hubungi lewat email di bawah, atau paling cepat lewat GitHub dan server Discord.",
 } as const;
 
 export const nav = [
