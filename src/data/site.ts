@@ -210,8 +210,8 @@ export const contact = {
 
 export const nav = [
 	["#tentang", "Tentang"],
-	["#fokus", "Fokus"],
 	["#proyek", "Proyek"],
 	["#catatan", "Catatan"],
+	["#fokus", "Skill"],
 	["#kontak", "Kontak"],
 ] as const;

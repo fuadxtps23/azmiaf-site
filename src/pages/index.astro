@@ -72,9 +72,10 @@ const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : 
 				<div>
 					<span class="badge">{profile.status}</span>
 
-					<h1 class="mt-8 font-display font-black leading-[0.92] text-[clamp(3.5rem,10vw,8rem)]">
+					<h1 class="mt-8 font-display font-black leading-[0.92] text-[clamp(3.25rem,7vw,6.5rem)]">
 						<span class="h1-a block">AZMI</span>
-						<span class="h1-b block">A. F.</span>
+						<span class="h1-b block">ALTHIFA</span>
+						<span class="h1-a block">FUADYA</span>
 					</h1>
 
 					<p class="mt-8 max-w-xl font-sans text-[18px] font-semibold text-cream/85 md:text-[20px]">
@@ -124,6 +125,36 @@ const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : 
 							</div>
 						))
 					}
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= TENTANG: satu jendela lebar gaya terminal -->
+		<section id="tentang" class="scroll-mt-32 px-[clamp(20px,5vw,64px)] py-[clamp(64px,10vw,128px)]">
+			<div class="mx-auto max-w-[1540px]">
+				<h2 class="font-display font-black text-[clamp(2rem,5vw,3.5rem)]">
+					<span class="h1-a">TENTANG</span><span class="h1-b">.</span>
+				</h2>
+
+				<div
+					class="sticker mt-12 max-w-3xl rotate-[-0.5deg] bg-window"
+					style={shadowVar("pink")}
+				>
+					<div class="window-title">
+						<span class="window-dot red" />
+						<span class="window-dot amber" />
+						<span class="window-dot green" />
+						<span class="ml-2 text-[11px] uppercase tracking-widest text-cream/60">
+							~/tentang-saya
+						</span>
+					</div>
+					<div class="space-y-5 p-6 font-sans text-[17px] leading-relaxed text-cream/80 md:p-8 md:text-[19px]">
+						{
+							about.map((par) => (
+								<p>{par}</p>
+							))
+						}
+					</div>
 				</div>
 			</div>
 		</section>
@@ -183,35 +214,11 @@ const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : 
 			</div>
 		</section>
 
-		<!-- ================= TENTANG: satu jendela lebar gaya terminal -->
-		<section id="tentang" class="scroll-mt-32 px-[clamp(20px,5vw,64px)] py-[clamp(64px,10vw,128px)]">
+		<!-- ================= CATATAN: di bawah proyek -->
+		<section class="px-[clamp(20px,5vw,64px)] py-[clamp(64px,10vw,128px)]">
 			<div class="mx-auto max-w-[1540px]">
-				<h2 class="font-display font-black text-[clamp(2rem,5vw,3.5rem)]">
-					<span class="h1-a">TENTANG</span><span class="h1-b">.</span>
-				</h2>
 
-				<div
-					class="sticker mt-12 max-w-3xl rotate-[-0.5deg] bg-window"
-					style={shadowVar("pink")}
-				>
-					<div class="window-title">
-						<span class="window-dot red" />
-						<span class="window-dot amber" />
-						<span class="window-dot green" />
-						<span class="ml-2 text-[11px] uppercase tracking-widest text-cream/60">
-							~/tentang-saya
-						</span>
-					</div>
-					<div class="space-y-5 p-6 font-sans text-[17px] leading-relaxed text-cream/80 md:p-8 md:text-[19px]">
-						{
-							about.map((par) => (
-								<p>{par}</p>
-							))
-						}
-					</div>
-				</div>
-
-				<div class="mt-16">
+				<div id="catatan" class="scroll-mt-32">
 					<h3 class="font-display text-2xl font-extrabold text-cream">
 						<span class="h1-a">CATATAN</span><span class="h1-b">.</span>
 					</h3>
