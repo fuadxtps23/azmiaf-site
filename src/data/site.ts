@@ -215,6 +215,17 @@ export const contact = {
 	note: "Bisa hubungi lewat email di bawah, atau paling cepat lewat GitHub dan server Discord.",
 } as const;
 
+export const fastfetch = [
+	["User", "fuad"],
+	["Role", "Student · Dev · Engineer"],
+	["School", "SMKN 1 Katapang — RPL / PPLG"],
+	["Daily OS", "Arch Linux"],
+	["Lab OS", "Debian · Armbian · Arch ARM"],
+	["Stack", "PHP · Laravel · Node.js · Docker"],
+	["Hardware", "SM6225 · ProBook 630 G8 · Kirana 125"],
+	["Focus", "Web · Linux · Systems · IoT"],
+] as const;
+
 export const nav = [
 	["#tentang", "Tentang"],
 	["#proyek", "Proyek"],
