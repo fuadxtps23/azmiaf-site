@@ -228,6 +228,13 @@ export const socials: { name: string; label: string; url: string; icon: string; 
 		note: "Games",
 	},
 	{
+		name: "WhatsApp",
+		label: "group chat",
+		url: "https://chat.whatsapp.com/BJcrsK5nk1gCV8gVLmTxR2",
+		icon: "whatsapp",
+		note: "Community chat",
+	},
+	{
 		name: "Email",
 		label: "fusibleheckyeah@proton.me",
 		url: "mailto:fusibleheckyeah@proton.me",
