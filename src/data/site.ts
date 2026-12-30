@@ -221,6 +221,13 @@ export const socials: { name: string; label: string; url: string; icon: string; 
 		note: "Community server",
 	},
 	{
+		name: "Steam",
+		label: "player profile",
+		url: "https://steamcommunity.com/id/WelcomeToGlitchFuadProfile/",
+		icon: "steam",
+		note: "Games",
+	},
+	{
 		name: "Email",
 		label: "fusibleheckyeah@proton.me",
 		url: "mailto:fusibleheckyeah@proton.me",
