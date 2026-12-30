@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 @theme {
+	/* Palet lavender blue — periwinkle lembut di atas near-black */
 	--color-bg: #150B11;
 	--color-surface: #1E1218;
 	--color-window: #1A0F15;
 	--color-chip: #35282E;
 	--color-cream: #FFECEC;
-	--color-red: #E23A44;
-	--color-crimson: #9E2638;
-	--color-crimson-dark: #812030;
-	--color-cyan: #7FF0F0;
-	--color-pink: #FF8CBE;
-	--color-amber: #FFBE5A;
-	--color-green: #78E6A0;
+	--color-red: #A6B1F2;
+	--color-crimson: #707FD6;
+	--color-crimson-dark: #343D68;
+	--color-cyan: #C6CEF8;
+	--color-pink: #B5A9F5;
+	--color-amber: #E0E4FB;
+	--color-green: #86EC86;
 
 	--font-display: "Unbounded", sans-serif;
 	--font-sans: "Nunito", sans-serif;
@@ -80,9 +81,10 @@
 		border-radius: 9999px;
 		display: inline-block;
 	}
-	.window-dot.red { background: var(--color-red); }
-	.window-dot.amber { background: var(--color-amber); }
-	.window-dot.green { background: var(--color-green); }
+	/* Traffic light default — tidak ikut palet tema */
+	.window-dot.red { background: #FF5F56; }
+	.window-dot.amber { background: #FFBD2E; }
+	.window-dot.green { background: #27C93F; }
 
 	/* Badge amber miring */
 	.badge {
@@ -203,6 +205,29 @@
 }
 @keyframes marquee-scroll {
 	to { translate: -50% 0; }
+}
+
+/* Animasi ketik fastfetch (sekali per load) */
+.ff-caret {
+	display: none;
+	margin-left: 2px;
+	width: 7px;
+	height: 1.05em;
+	vertical-align: -0.15em;
+	background: var(--color-cream);
+}
+html.js .ff-caret {
+	display: inline-block;
+	animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink {
+	50% { opacity: 0; }
+}
+html.js .ff-out {
+	opacity: 0;
+}
+html.js .ff-out.is-in {
+	opacity: 1;
 }
 
 /* Slide-in saat masuk viewport (aktif hanya jika JS jalan) */

@@ -113,9 +113,9 @@ const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : 
 						<p class="text-cream/60">
 							<span class="text-green">fuad</span><span class="text-cream/40">@</span><span class="text-cyan">azmiaf.site</span>
 							<span class="ml-2 text-cream/40">~ $</span>
-							<span class="ml-1 text-cream">fastfetch</span>
+							<span class="ml-1 text-cream"><span id="ff-cmd">fastfetch</span></span><span id="ff-caret" class="ff-caret" aria-hidden="true"></span>
 						</p>
-						<div class="mt-4 flex flex-col gap-5 sm:flex-row sm:items-start">
+						<div id="ff-out" class="ff-out mt-4 flex flex-col gap-5 sm:flex-row sm:items-start">
 							<pre aria-hidden="true" class="shrink-0 select-none text-[12px] leading-[1.25] text-red">{`    /\\
    /  \\
   /\\   \\
@@ -137,7 +137,7 @@ const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : 
 								}
 							</dl>
 						</div>
-						<div class="mt-5 flex gap-2" aria-hidden="true">
+						<div id="ff-swatch" class="ff-out mt-5 flex gap-2" aria-hidden="true">
 							<span class="h-3.5 w-6 rounded-sm bg-bg border border-cream/30" />
 							<span class="h-3.5 w-6 rounded-sm bg-red" />
 							<span class="h-3.5 w-6 rounded-sm bg-green" />
@@ -399,7 +399,34 @@ const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : 
 			els.forEach((el) => io.observe(el));
 		}
 
-		// Smooth wheel inertia (gaya Lenis: lerp eksponensial per frame, tanpa dependency)
+		// Ketik `fastfetch` 2s, tahan 1s, "enter" -> caret hilang, output pop instan. Sekali per load.
+	const ffCmd = document.getElementById("ff-cmd");
+	const ffCaret = document.getElementById("ff-caret");
+	const ffOut = document.querySelectorAll(".ff-out");
+	if (ffCmd && ffOut.length) {
+		const cmdText = ffCmd.textContent.trim();
+		const showOut = () => {
+			if (ffCaret) ffCaret.style.display = "none";
+			ffOut.forEach((el) => el.classList.add("is-in"));
+		};
+		if (reduced) {
+			showOut();
+		} else {
+			ffCmd.textContent = "";
+			let i = 0;
+			const type = () => {
+				ffCmd.textContent = cmdText.slice(0, ++i);
+				if (i < cmdText.length) {
+					setTimeout(type, 2000 / cmdText.length);
+				} else {
+					setTimeout(showOut, 1000);
+				}
+			};
+			setTimeout(type, 400);
+		}
+	}
+
+	// Smooth wheel inertia (gaya Lenis: lerp eksponensial per frame, tanpa dependency)
 		if (!reduced) {
 			let target = scrollY;
 			let current = scrollY;
