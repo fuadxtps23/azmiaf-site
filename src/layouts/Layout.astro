@@ -31,6 +31,94 @@ const { title, description } = Astro.props;
 		<meta name="twitter:image" content={new URL("/og.png", Astro.site)} />
 		<title>{title}</title>
 		<script is:inline>document.documentElement.classList.add("js");</script>
+		<script is:inline>
+			// reveal slide-in untuk semua halaman; tunggu DOM karena script di <head>
+			document.addEventListener("DOMContentLoaded", () => {
+				const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+				const revealEls = document.querySelectorAll(".reveal");
+				if (reducedMotion || !("IntersectionObserver" in window)) {
+					revealEls.forEach((el) => el.classList.add("is-in"));
+				} else {
+					const io = new IntersectionObserver(
+						(entries) => {
+							for (const e of entries) {
+								if (!e.isIntersecting) continue;
+								e.target.classList.add("is-in");
+								io.unobserve(e.target);
+							}
+						},
+						{ threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+					);
+					revealEls.forEach((el) => io.observe(el));
+				}
+			});
+
+			// Smooth wheel inertia (gaya Lenis: lerp eksponensial per frame, tanpa dependency)
+			if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+				let target = scrollY;
+				let current = scrollY;
+				let raf = 0;
+				const maxY = () => document.documentElement.scrollHeight - innerHeight;
+				const clamp = (v) => Math.max(0, Math.min(maxY(), v));
+
+				let last = 0;
+				const tick = (now) => {
+					const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+					last = now;
+					const alpha = 1 - Math.exp(-5 * dt);
+					current += (target - current) * alpha;
+					if (Math.abs(target - current) < 0.5) {
+						window.scrollTo(0, target);
+						raf = 0;
+						last = 0;
+						return;
+					}
+					window.scrollTo(0, current);
+					raf = requestAnimationFrame(tick);
+				};
+
+				const kick = () => {
+					if (!raf) {
+						current = scrollY;
+						raf = requestAnimationFrame(tick);
+					}
+				};
+
+				addEventListener(
+					"wheel",
+					(e) => {
+						if (e.ctrlKey || e.metaKey) return;
+						e.preventDefault();
+						const mult = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1;
+						target = clamp((raf ? target : scrollY) + e.deltaY * mult);
+						kick();
+					},
+					{ passive: false },
+				);
+
+				// Sinkronkan jika user drag scrollbar / tekan tombol keyboard
+				addEventListener(
+					"scroll",
+					() => {
+						if (!raf) target = current = scrollY;
+					},
+					{ passive: true },
+				);
+
+				// Smooth scroll untuk anchor link (#top, #about, dll)
+				document.querySelectorAll('a[href^="#"]').forEach((a) => {
+					a.addEventListener("click", (ev) => {
+						const id = a.getAttribute("href");
+						const el = id && id.length > 1 ? document.querySelector(id) : null;
+						if (!el) return;
+						ev.preventDefault();
+						target = clamp(el.getBoundingClientRect().top + scrollY - 110);
+						kick();
+						history.pushState(null, "", id);
+					});
+				});
+			}
+		</script>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link rel="preconnect" href="https://cdn.simpleicons.org" />

@@ -1,5 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import GalleryCard from "../components/GalleryCard.astro";
+import { getGallery } from "../data/gallery";
 import {
 	about,
 	contact,
@@ -16,6 +18,7 @@ import {
 const shadowCycle = ["red", "cyan", "pink", "amber"] as const;
 const shadowVar = (c: string) => `--shadow: var(--color-${c});`;
 const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : "rotate-[-1.5deg]"}`;
+const photos = await getGallery();
 ---
 
 <Layout
@@ -280,6 +283,37 @@ const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : 
 			</div>
 		</section>
 
+		<!-- ================= GALLERY: 3 foto terbaru + link ke /gallery -->
+		<section id="gallery" class="scroll-mt-32 px-[clamp(20px,5vw,64px)] pb-[clamp(64px,10vw,128px)]">
+			<div class="mx-auto max-w-[1540px]">
+				<div class="flex flex-wrap items-end justify-between gap-4">
+					<h2 class="font-display font-black text-[clamp(2rem,5vw,3.5rem)]">
+						<span class="h1-a">GALLERY</span><span class="h1-b">.</span>
+					</h2>
+					<a
+						href="/gallery"
+						class="sticker bg-cyan px-6 py-3 font-sans text-sm font-extrabold text-bg"
+						style={shadowVar("pink")}
+					>Open full gallery</a
+					>
+				</div>
+
+				{
+					photos.length ? (
+						<div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+							{photos.slice(0, 3).map((photo, i) => (
+								<GalleryCard photo={photo} index={i} layout="square" />
+							))}
+						</div>
+					) : (
+						<p class="mt-10 font-mono text-sm text-cream/50">
+							No photos yet — drop files into <span class="text-cyan">src/assets/gallery/</span>.
+						</p>
+					)
+				}
+			</div>
+		</section>
+
 		<!-- ================= SKILLS: sticker chip rows -->
 		<section id="skills" class="scroll-mt-32 px-[clamp(20px,5vw,64px)] py-[clamp(64px,10vw,128px)]">
 			<div class="mx-auto max-w-[1540px]">
@@ -382,22 +416,6 @@ const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : 
 
 	<script>
 		const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-		const els = document.querySelectorAll(".reveal");
-		if (reduced || !("IntersectionObserver" in window)) {
-			els.forEach((el) => el.classList.add("is-in"));
-		} else {
-			const io = new IntersectionObserver(
-				(entries) => {
-					for (const e of entries) {
-						if (!e.isIntersecting) continue;
-						e.target.classList.add("is-in");
-						io.unobserve(e.target);
-					}
-				},
-				{ threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
-			);
-			els.forEach((el) => io.observe(el));
-		}
 
 		// Ketik `fastfetch` 2s, tahan 1s, "enter" -> caret hilang, output pop instan. Sekali per load.
 	const ffCmd = document.getElementById("ff-cmd");
@@ -426,67 +444,5 @@ const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : 
 		}
 	}
 
-	// Smooth wheel inertia (gaya Lenis: lerp eksponensial per frame, tanpa dependency)
-		if (!reduced) {
-			let target = scrollY;
-			let current = scrollY;
-			let raf = 0;
-			const maxY = () => document.documentElement.scrollHeight - innerHeight;
-			const clamp = (v: number) => Math.max(0, Math.min(maxY(), v));
-
-			let last = 0;
-			const tick = (now: number) => {
-				const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
-				last = now;
-				const alpha = 1 - Math.exp(-5 * dt);
-				current += (target - current) * alpha;
-				if (Math.abs(target - current) < 0.5) {
-					window.scrollTo(0, target);
-					raf = 0;
-					last = 0;
-					return;
-				}
-				window.scrollTo(0, current);
-				raf = requestAnimationFrame(tick);
-			};
-
-			const kick = () => {
-				if (!raf) {
-					current = scrollY;
-					raf = requestAnimationFrame(tick);
-				}
-			};
-
-			addEventListener(
-				"wheel",
-				(e) => {
-					if (e.ctrlKey || e.metaKey) return;
-					e.preventDefault();
-					const mult = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1;
-					target = clamp((raf ? target : scrollY) + e.deltaY * mult);
-					kick();
-				},
-				{ passive: false },
-			);
-
-			// Sinkronkan jika user drag scrollbar / tekan tombol keyboard
-			addEventListener("scroll", () => {
-				if (!raf) target = current = scrollY;
-			}, { passive: true });
-
-			// Smooth scroll untuk anchor link (#tentang, #proyek, dll)
-			document.querySelectorAll('a[href^="#"]').forEach((a) => {
-				a.addEventListener("click", (ev) => {
-					const id = a.getAttribute("href");
-					const el = id && id.length > 1 ? document.querySelector(id) : null;
-					if (!el) return;
-					ev.preventDefault();
-					const top = el.getBoundingClientRect().top + scrollY - 110;
-					target = clamp(top);
-					kick();
-					history.pushState(null, "", id);
-				});
-			});
-		}
 	</script>
 </Layout>

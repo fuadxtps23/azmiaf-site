@@ -1,0 +1,45 @@
+---
+import { Image, getImage } from "astro:assets";
+import { formatDate, type Photo } from "../data/gallery";
+
+interface Props {
+	photo: Photo;
+	index?: number;
+	/** "masonry" (default): kartu ikut rasio foto; "square": kartu seragam, foto di-crop */
+	layout?: "masonry" | "square";
+}
+const { photo, index = 0, layout = "masonry" } = Astro.props;
+const shadow = ["red", "cyan", "pink", "amber"][index % 4];
+const square = layout === "square";
+const full = await getImage({ src: photo.img, width: 1800, format: "webp", quality: 82 });
+---
+
+<figure
+	class={`sticker reveal bg-window p-3 ${square ? "h-full" : "mb-6 break-inside-avoid"} ${index % 2 ? "rotate-[1deg]" : "rotate-[-1deg]"}`}
+	style={`--shadow: var(--color-${shadow});`}
+	data-full={full.src}
+	data-orig={photo.orig}
+	data-file={photo.file}
+	data-title={photo.title}
+	data-date={formatDate(photo.date)}
+>
+	<button type="button" class="gal-open block w-full cursor-zoom-in" aria-label={`Open ${photo.title}`}>
+		<Image
+			src={photo.img}
+			alt={photo.title}
+			widths={[480, 900, 1400]}
+			sizes="(max-width: 768px) 100vw, 33vw"
+			format="webp"
+			loading="lazy"
+			class={`${
+				square ? "aspect-square" : photo.portrait ? "aspect-[3/4]" : "aspect-[4/3]"
+			} w-full rounded-[10px] object-cover`}
+		/>
+	</button>
+	<figcaption class="mt-3 flex items-baseline justify-between gap-3 px-1 pb-1">
+		<span class="font-display text-sm font-extrabold text-cream">{photo.title}</span>
+		<time class="font-mono text-[10px] uppercase tracking-widest text-cream/50" datetime={photo.date.toISOString()}>
+			{formatDate(photo.date)}
+		</time>
+	</figcaption>
+</figure>

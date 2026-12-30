@@ -249,6 +249,7 @@ export const nav = [
 	["#about", "About"],
 	["#projects", "Projects"],
 	["#notes", "Notes"],
+	["#gallery", "Gallery"],
 	["#skills", "Skills"],
 	["#contact", "Contact"],
 ] as const;
