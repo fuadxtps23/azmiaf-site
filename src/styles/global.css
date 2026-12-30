@@ -133,7 +133,13 @@
 	clip-path: polygon(63% 0, 100% 0, 100% 100%, 52% 100%);
 	background:
 		repeating-linear-gradient(45deg, var(--color-crimson) 0 16px, var(--color-crimson-dark) 16px 32px);
+	background-position: 0 0;
 	border-left: 8px solid var(--color-cream);
+	/* geser horizontal 32px * sqrt(2) = satu siklus pita -> loop mulus */
+	animation: stripes-scroll 6s linear infinite;
+}
+@keyframes stripes-scroll {
+	to { background-position: 45.2548px 0; }
 }
 .hero-sunburst {
 	position: absolute;
