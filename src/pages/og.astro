@@ -1,0 +1,259 @@
+---
+import "../styles/global.css";
+import { fastfetch, profile } from "../data/site";
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>OG preview</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+		/>
+		<style>
+			/* kanvas kartu sosial 1200x630, isi hero tanpa navbar & tombol */
+			html,
+			body {
+				margin: 0;
+				padding: 0;
+				width: 1200px;
+				height: 630px;
+				overflow: hidden;
+			}
+			.og {
+				position: relative;
+				width: 1200px;
+				height: 630px;
+				overflow: hidden;
+				background: var(--color-bg);
+				padding: 56px 72px;
+				display: flex;
+				align-items: center;
+				gap: 56px;
+			}
+			.og-diagonal {
+				position: absolute;
+				inset: 0;
+				clip-path: polygon(63% 0, 100% 0, 100% 100%, 52% 100%);
+				background: repeating-linear-gradient(
+					45deg,
+					var(--color-crimson) 0 16px,
+					var(--color-crimson-dark) 16px 32px
+				);
+				border-left: 8px solid var(--color-cream);
+			}
+			.og-dots {
+				position: absolute;
+				inset: 0;
+				background-image: radial-gradient(rgb(255 236 236 / 0.16) 1.5px, transparent 1.5px);
+				background-size: 26px 26px;
+				mask-image: linear-gradient(to right, black 0%, transparent 55%);
+				-webkit-mask-image: linear-gradient(to right, black 0%, transparent 55%);
+			}
+			.og-left {
+				position: relative;
+				flex: 1 1 0;
+				min-width: 0;
+			}
+			.og-badge {
+				display: inline-block;
+				background: var(--color-amber);
+				color: var(--color-bg);
+				border: 3px solid var(--color-cream);
+				border-radius: 9999px;
+				box-shadow: 4px 4px 0 var(--color-cream);
+				padding: 6px 16px;
+				font-family: var(--font-mono);
+				font-size: 12px;
+				font-weight: 700;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				transform: rotate(-2deg);
+			}
+			.og-name {
+				margin: 28px 0 0;
+				font-family: var(--font-display);
+				font-weight: 900;
+				font-size: 84px;
+				line-height: 0.92;
+				letter-spacing: -0.02em;
+			}
+			.og-name span {
+				display: block;
+			}
+			.og-name .a {
+				color: var(--color-cream);
+				text-shadow: 5px 5px 0 var(--color-crimson-dark);
+			}
+			.og-name .b {
+				color: var(--color-red);
+				text-shadow: 5px 5px 0 var(--color-cream);
+			}
+			.og-tag {
+				margin: 26px 0 0;
+				max-width: 34ch;
+				font-family: var(--font-sans);
+				font-size: 19px;
+				line-height: 1.55;
+				color: rgb(255 236 236 / 0.8);
+			}
+			.og-right {
+				position: relative;
+				flex: 0 0 545px;
+			}
+			.og-window {
+				background: var(--color-window);
+				border: 4px solid var(--color-cream);
+				border-radius: 16px;
+				box-shadow: 8px 8px 0 var(--color-red);
+				overflow: hidden;
+				transform: rotate(1.5deg);
+			}
+			.og-title {
+				display: flex;
+				align-items: center;
+				gap: 7px;
+				padding: 10px 14px;
+				border-bottom: 3px solid var(--color-cream);
+				font-family: var(--font-mono);
+				font-size: 12px;
+				color: rgb(255 236 236 / 0.7);
+			}
+			.og-dot {
+				width: 10px;
+				height: 10px;
+				border-radius: 9999px;
+				display: inline-block;
+			}
+			.og-body {
+				padding: 16px 18px 18px;
+				font-family: var(--font-mono);
+				font-size: 12.5px;
+				line-height: 1.55;
+			}
+			.og-prompt span.g {
+				color: var(--color-green);
+			}
+			.og-prompt span.c {
+				color: var(--color-cyan);
+			}
+			.og-prompt span.d {
+				color: rgb(255 236 236 / 0.45);
+			}
+			.og-info {
+				margin-top: 12px;
+				display: flex;
+				gap: 14px;
+			}
+			.og-logo {
+				margin: 0;
+				flex: 0 0 auto;
+				font-size: 12px;
+				line-height: 1.25;
+				color: var(--color-red);
+				white-space: pre;
+			}
+			.og-dl {
+				flex: 1 1 0;
+				min-width: 0;
+			}
+			.og-dl .head {
+				border-bottom: 1px solid rgb(255 236 236 / 0.2);
+				padding-bottom: 4px;
+				color: var(--color-cream);
+				font-weight: 700;
+			}
+			.og-dl .row {
+				display: flex;
+				gap: 6px;
+			}
+			.og-dl dt {
+				flex: 0 0 84px;
+				font-weight: 700;
+				color: var(--color-cyan);
+			}
+			.og-dl dd {
+				margin: 0;
+				color: rgb(255 236 236 / 0.85);
+			}
+			.og-swatch {
+				margin-top: 14px;
+				display: flex;
+				gap: 6px;
+			}
+			.og-swatch i {
+				display: block;
+				width: 22px;
+				height: 12px;
+				border-radius: 3px;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="og">
+			<div class="og-diagonal"></div>
+			<div class="og-dots"></div>
+
+			<div class="og-left">
+				<span class="og-badge">{profile.status}</span>
+				<h1 class="og-name">
+					<span class="a">AZMI</span>
+					<span class="b">ALTHIFA</span>
+					<span class="a">FUADYA</span>
+				</h1>
+				<p class="og-tag">{profile.tagline}</p>
+			</div>
+
+			<div class="og-right">
+				<div class="og-window">
+					<div class="og-title">
+						<span class="og-dot" style="background:#FF5F56"></span>
+						<span class="og-dot" style="background:#FFBD2E"></span>
+						<span class="og-dot" style="background:#27C93F"></span>
+						<span style="margin-left:6px">fuad@azmiaf.site</span>
+					</div>
+					<div class="og-body">
+						<div class="og-prompt">
+							<span class="g">fuad</span><span class="d">@</span><span class="c">azmiaf.site</span><span
+								class="d"> ~ $</span
+							><span> fastfetch</span>
+						</div>
+						<div class="og-info">
+							<pre class="og-logo">{`    /\\
+   /  \\
+  /\\   \\
+ /  __  \\
+/  (  )  \\
+\\  \`--'  /
+ \\\`------'`}</pre>
+							<dl class="og-dl">
+								<div class="head">fuad<span style="color:var(--color-red)">@</span>azmiaf.site</div>
+								{
+									fastfetch.map(([k, v]) => (
+										<div class="row">
+											<dt>{k}</dt>
+											<dd>{v}</dd>
+										</div>
+									))
+								}
+							</dl>
+						</div>
+						<div class="og-swatch">
+							<i style="background:var(--color-bg);border:1px solid rgb(255 236 236 / .3)"></i>
+							<i style="background:var(--color-red)"></i>
+							<i style="background:var(--color-green)"></i>
+							<i style="background:var(--color-amber)"></i>
+							<i style="background:var(--color-cyan)"></i>
+							<i style="background:var(--color-pink)"></i>
+							<i style="background:var(--color-cream)"></i>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>
