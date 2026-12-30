@@ -53,15 +53,16 @@ const { title, description } = Astro.props;
 				}
 			});
 
-			// Smooth wheel inertia (gaya Lenis: lerp eksponensial per frame, tanpa dependency)
-			if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			// Scroll: wheel inertia + anchor halus. Didaftarkan setelah DOM siap.
+			document.addEventListener("DOMContentLoaded", () => {
+				const reduceScroll = matchMedia("(prefers-reduced-motion: reduce)").matches;
 				let target = scrollY;
 				let current = scrollY;
 				let raf = 0;
+				let last = 0;
 				const maxY = () => document.documentElement.scrollHeight - innerHeight;
 				const clamp = (v) => Math.max(0, Math.min(maxY(), v));
 
-				let last = 0;
 				const tick = (now) => {
 					const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
 					last = now;
@@ -77,6 +78,14 @@ const { title, description } = Astro.props;
 					raf = requestAnimationFrame(tick);
 				};
 
+				// lompat langsung ke posisi (tanpa animasi)
+				const jump = (y) => {
+					raf = 0;
+					last = 0;
+					current = target = clamp(y);
+					window.scrollTo(0, current);
+				};
+
 				const kick = () => {
 					if (!raf) {
 						current = scrollY;
@@ -84,40 +93,46 @@ const { title, description } = Astro.props;
 					}
 				};
 
-				addEventListener(
-					"wheel",
-					(e) => {
-						if (e.ctrlKey || e.metaKey) return;
-						e.preventDefault();
-						const mult = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1;
-						target = clamp((raf ? target : scrollY) + e.deltaY * mult);
-						kick();
-					},
-					{ passive: false },
-				);
+				if (!reduceScroll) {
+					addEventListener(
+						"wheel",
+						(e) => {
+							if (e.ctrlKey || e.metaKey) return;
+							e.preventDefault();
+							const mult = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1;
+							target = clamp((raf ? target : scrollY) + e.deltaY * mult);
+							kick();
+						},
+						{ passive: false },
+					);
 
-				// Sinkronkan jika user drag scrollbar / tekan tombol keyboard
-				addEventListener(
-					"scroll",
-					() => {
-						if (!raf) target = current = scrollY;
-					},
-					{ passive: true },
-				);
+					// sinkronkan kalau user drag scrollbar / pakai keyboard
+					addEventListener(
+						"scroll",
+						() => {
+							if (!raf) target = current = scrollY;
+						},
+						{ passive: true },
+					);
+				}
 
-				// Smooth scroll untuk anchor link (#top, #about, dll)
+				// Anchor link: scroll halus ke section (offset 110px untuk navbar melayang)
 				document.querySelectorAll('a[href^="#"]').forEach((a) => {
 					a.addEventListener("click", (ev) => {
 						const id = a.getAttribute("href");
 						const el = id && id.length > 1 ? document.querySelector(id) : null;
 						if (!el) return;
 						ev.preventDefault();
-						target = clamp(el.getBoundingClientRect().top + scrollY - 110);
-						kick();
+						const y = clamp(el.getBoundingClientRect().top + scrollY - 110);
+						if (reduceScroll) jump(y);
+						else {
+							target = y;
+							kick();
+						}
 						history.pushState(null, "", id);
 					});
 				});
-			}
+			});
 		</script>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
