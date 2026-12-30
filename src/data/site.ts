@@ -8,7 +8,7 @@ export const profile = {
 	tagline:
 		"A young Software Engineering student who enjoys digging into how systems work — from web apps and Linux down to hardware.",
 	status: "Vocational High School — Software Engineering",
-	focus: ["Web development", "Linux", "System administration", "Cloud native basics", "Electronics", "Audio", "IoT"],
+	focus: ["Web development", "Linux", "System administration", "Cloud native basics", "Electronics", "Audio", "IoT", "Photography", "Videography"],
 } as const;
 
 export const about = [
@@ -67,6 +67,19 @@ export const stacks: { group: string; items: { name: string; level: Level }[] }[
 			{ name: "Drivers & firmware", level: "exploring" },
 			{ name: "ALSA / PipeWire", level: "exploring" },
 			{ name: "DRM/KMS", level: "exploring" },
+		],
+	},
+	{
+		group: "Photography & Videography",
+		items: [
+			{ name: "Camera basics", level: "used" },
+			{ name: "Lens basics", level: "used" },
+			{ name: "Camera angle & movement", level: "learning" },
+			{ name: "Video recording", level: "used" },
+			{ name: "Color grading", level: "learning" },
+			{ name: "Editing", level: "learning" },
+			{ name: "Cinematography", level: "learning" },
+			{ name: "Audio recording & sound design", level: "exploring" },
 		],
 	},
 ];
@@ -173,12 +186,19 @@ export const socials: { name: string; label: string; url: string; icon: string; 
 		note: "Code and repositories",
 	},
 	{
-		name: "YouTube",
+		name: "YouTube 1",
 		label: "@ntxd123",
 		url: "https://www.youtube.com/@ntxd123",
 		icon: "youtube",
 		note: "Channel",
+	},{
+		name: "YouTube 2",
+		label: "@agakserumemang",
+		url: "https://www.youtube.com/@agakserumemang",
+		icon: "youtube",
+		note: "Channel",
 	},
+
 	{
 		name: "Instagram",
 		label: "@fuad.arch",

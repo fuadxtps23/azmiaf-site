@@ -94,7 +94,7 @@ const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : 
 							href="#contact"
 							class="sticker bg-pink px-7 py-3.5 font-sans text-base font-extrabold text-bg"
 							style={shadowVar("pink")}
-						>Contact</a
+						>Contact & Socials</a
 						>
 					</div>
 				</div>
@@ -150,6 +150,22 @@ const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : 
 				</div>
 			</div>
 		</section>
+
+		<!-- ================= MARQUEE fokus, pemisah hero dan About -->
+		<div class="marquee">
+			<div class="marquee-track">
+				{[0, 1].map((copy) => (
+					<div class="marquee-group" aria-hidden={copy ? "true" : undefined}>
+						{[...profile.focus, ...profile.focus].map((f) => (
+							<>
+								<span>{f}</span>
+								<span class="marquee-sep">◆</span>
+							</>
+						))}
+					</div>
+				))}
+			</div>
+		</div>
 
 		<!-- ================= ABOUT: wide terminal-style window -->
 		<section id="about" class="scroll-mt-32 px-[clamp(20px,5vw,64px)] py-[clamp(64px,10vw,128px)]">
@@ -264,22 +280,6 @@ const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : 
 			</div>
 		</section>
 
-		<!-- ================= MARQUEE fokus, di atas Skill -->
-		<div class="marquee">
-			<div class="marquee-track">
-				{[0, 1].map((copy) => (
-					<div class="marquee-group" aria-hidden={copy ? "true" : undefined}>
-						{[...profile.focus, ...profile.focus].map((f) => (
-							<>
-								<span>{f}</span>
-								<span class="marquee-sep">◆</span>
-							</>
-						))}
-					</div>
-				))}
-			</div>
-		</div>
-
 		<!-- ================= SKILLS: sticker chip rows -->
 		<section id="skills" class="scroll-mt-32 px-[clamp(20px,5vw,64px)] py-[clamp(64px,10vw,128px)]">
 			<div class="mx-auto max-w-[1540px]">
@@ -318,7 +318,7 @@ const chipClass = (i: number) => `sticker bg-chip ${i % 2 ? "rotate-[1.5deg]" : 
 		<section id="contact" class="scroll-mt-32 px-[clamp(20px,5vw,64px)] pb-[clamp(64px,10vw,128px)]">
 			<div class="mx-auto max-w-[1540px]">
 				<h2 class="font-display font-black text-[clamp(2rem,5vw,3.5rem)]">
-					<span class="h1-a">CONTACT</span><span class="h1-b">.</span>
+					<span class="h1-a">CONTACT & SOCIALS</span><span class="h1-b">.</span>
 				</h2>
 
 				<!-- Speech bubble, the only one on the page -->

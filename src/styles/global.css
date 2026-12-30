@@ -116,7 +116,7 @@
 		background: #FFF8F5;
 		color: var(--color-bg);
 		font-family: var(--font-display);
-		transform: rotate(-8deg);
+		transform: rotate(-3deg);
 	}
 }
 
@@ -162,7 +162,7 @@
 	animation: float-window 7s ease-in-out infinite;
 }
 
-/* Marquee fokus di atas section Skill */
+/* Marquee fokus di batas hero dan About */
 .marquee {
 	--marquee-h: 3.25rem;
 	overflow: hidden;
@@ -211,6 +211,14 @@ html.js .reveal {
 html.js .reveal.is-in {
 	opacity: 1;
 	translate: 0 0;
+}
+a.sticker.reveal.is-in:hover {
+	translate: -2px -2px;
+	box-shadow: 8px 8px 0 var(--shadow, var(--color-red));
+}
+a.sticker.reveal.is-in:active {
+	translate: 4px 4px;
+	box-shadow: 2px 2px 0 var(--shadow, var(--color-red));
 }
 a.sticker.reveal.is-in:hover,
 a.sticker.reveal.is-in:active {
