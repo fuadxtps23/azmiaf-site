@@ -6,7 +6,7 @@ import { readFile } from "node:fs/promises";
 import { join, extname } from "node:path";
 
 const DIST = "dist";
-const OUT = join("dist", "og.png"); // dist sudah terbentuk saat `astro build`; ini yang di-deploy
+const OUT = join("public", "og.png"); // dipakai ulang oleh astro build berikutnya (public -> dist)
 const TYPES = {
 	".html": "text/html; charset=utf-8",
 	".css": "text/css",

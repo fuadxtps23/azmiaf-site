@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # reference screenshot (terlalu besar untuk repo)
 Screenshot*.png
+
+# artefak auto-generated (scripts/og.mjs)
+public/og.png

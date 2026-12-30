@@ -19,12 +19,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      # screenshot /og -> public/og.png; action di bawah build ulang dan meng-copy public/ ke dist
+      - run: node scripts/og.mjs
       - uses: withastro/action@v3
         with:
           node-version: 24
-          # build -> pasang chromium -> screenshot /og ke public/og.png (ikut artifact Pages)
-          build-cmd: >-
-            npm run build && npx playwright install --with-deps chromium && node scripts/og.mjs
 
   deploy:
     needs: build
